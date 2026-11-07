@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The 60-Second Listing Check — Impossible Interiors</title>
+<meta name="description" content="Four questions that show whether your listing photos are working for you — or quietly holding the sale back. First staged photo free from Impossible Interiors.">
+<script defer src="https://umami-jet-alpha.vercel.app/script.js" data-website-id="92fb4770-31a3-4dd7-9da4-add02df513de"></script>
+<style>
+  :root{
+    --teal:#0C3833; --teal-deep:#072522; --champagne:#C8A66A; --cream:#F7F1E5; --paper:#FFFDF8;
+    --ink:#1E2422; --muted:#5E6A66; --line:#E3D9C4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;background:var(--teal-deep);color:var(--ink);min-height:100vh}
+  a{color:var(--teal)}
+  .wrap{max-width:1180px;margin:0 auto;padding:20px 18px 48px}
+  header.site{display:flex;justify-content:space-between;align-items:center;padding:6px 0 18px}
+  .brand{font-weight:bold;letter-spacing:.14em;font-size:13px;color:var(--cream);text-transform:uppercase}
+  .brand span{color:var(--champagne)}
+  .home-link{font-size:13px;letter-spacing:.06em;color:var(--champagne)}
+  main.stage{display:block}
+  .brand-panel{display:none}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px 22px 30px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+  .progress{display:flex;gap:6px;margin-bottom:22px}
+  .progress i{flex:1;height:6px;border-radius:3px;background:#EFE7D6}
+  .progress i.on{background:var(--champagne)}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#9A7B3F;font-weight:bold;margin-bottom:10px}
+  h1{font-size:30px;line-height:1.15;color:var(--teal);margin-bottom:12px}
+  h2.q{font-size:24px;line-height:1.25;color:var(--teal);margin-bottom:18px}
+  p.lede{font-size:16.5px;line-height:1.55;color:var(--muted);margin-bottom:20px}
+  .answers{display:grid;gap:10px}
+  button.answer{font-family:inherit;text-align:left;font-size:16.5px;line-height:1.4;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;color:var(--ink)}
+  button.answer:active{border-color:var(--teal);background:#EEF4F1}
+  .insight{display:none;margin-top:16px;background:#EEF4F1;border-left:4px solid var(--teal);border-radius:0 12px 12px 0;padding:14px 16px;font-size:15.5px;line-height:1.55}
+  .insight b{color:var(--teal)}
+  .next{display:none;margin-top:18px;width:100%;font-family:inherit;font-size:17px;font-weight:bold;padding:15px;border:none;border-radius:12px;background:var(--teal);color:#fff;cursor:pointer}
+  .start-btn{width:100%;font-family:inherit;font-size:17px;font-weight:bold;padding:15px;border:none;border-radius:12px;background:var(--teal);color:#fff;cursor:pointer}
+  .fineprint{font-size:13px;color:var(--muted);margin-top:14px;line-height:1.5}
+  .score{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#9A7B3F;font-weight:bold;margin-bottom:8px}
+  .verdict{font-size:27px;line-height:1.2;color:var(--teal);margin-bottom:12px}
+  .cta-row{display:grid;gap:10px;margin-top:18px}
+  .cta{display:block;text-align:center;font-size:17px;font-weight:bold;padding:15px;border-radius:12px;text-decoration:none}
+  .cta.primary{background:var(--champagne);color:var(--teal-deep)}
+  .cta.secondary{background:var(--teal);color:#fff}
+  .prices{font-size:14.5px;color:var(--muted);line-height:1.55;margin-top:16px;text-align:center}
+  .screen{display:none}
+  .screen.active{display:block}
+  @media (min-width:1000px){
+    main.stage{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:stretch;padding-top:22px}
+    .brand-panel{display:flex;flex-direction:column;justify-content:center;padding:10px 6px}
+    .brand-panel .big{font-size:44px;line-height:1.12;color:var(--cream);margin-bottom:16px}
+    .brand-panel .big em{color:var(--champagne);font-style:normal}
+    .brand-panel p{font-size:17px;line-height:1.6;color:#B9C6C1;max-width:44ch}
+    .card{padding:36px 34px 38px}
+    h1{font-size:34px}
+  }
+</style>
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <div class="brand"><img src="assets/ii-emblem.png" alt="" style="height:26px;width:auto;vertical-align:-7px;margin-right:9px">Impossible <span>Interiors</span></div>
+    <a class="home-link" href="/">ii.sofritostudio.com</a>
+  </header>
+
+  <main class="stage">
+    <aside class="brand-panel">
+      <div class="big">Buyers decide in the photos — <em>before</em> they ever book a showing.</div>
+      <p>Four honest questions about your longest-sitting listing. Sixty seconds, no pitch — and your first staged photo is free either way.</p>
+    </aside>
+
+    <section class="card">
+      <div class="progress" id="progress"></div>
+
+      <div class="screen active" id="scr-intro">
+        <div class="kicker">The 60-Second Listing Check</div>
+        <h1>Are your listing photos helping the sale — or holding it?</h1>
+        <p class="lede">Think of the listing that's been sitting the longest. Answer for that one. At the end: a straight score, and a free first photo if the photos are part of the problem.</p>
+        <button class="start-btn" id="btn-start">Start the check</button>
+        <p class="fineprint">Run by Impossible Interiors — virtual staging for agents. If a staged photo doesn't meet the MLS-ready bar, we redo it free — and if we can't make it right, you don't pay for it.</p>
+      </div>
+
+      <div class="screen" id="scr-q">
+        <div class="kicker" id="q-kicker"></div>
+        <h2 class="q" id="q-text"></h2>
+        <div class="answers" id="q-answers"></div>
+        <div class="insight" id="q-insight"></div>
+        <button class="next" id="btn-next">Next question</button>
+      </div>
+
+      <div class="screen" id="scr-result">
+        <div class="score" id="r-score"></div>
+        <div class="verdict" id="r-verdict"></div>
+        <p class="lede" id="r-body"></p>
+        <div class="cta-row">
+          <a class="cta primary" href="https://www.instagram.com/impossibleinteriors" target="_blank" rel="noopener">DM “STAGE” on Instagram — claim the free photo</a>
+          <a class="cta secondary" id="btn-email" href="#">Email us a listing photo instead</a>
+        </div>
+        <p class="prices">First photo free. After that it's on the menu, in the open: $25 a photo · Key Rooms — 5 for $125 · Whole Listing — 10 for $225.</p>
+        <p class="fineprint">Contact is by DM or email only — we will never ask for your phone number.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+var QUESTIONS = [
+  { q:"How long has your longest current listing been sitting?",
+    a:[["Under 3 weeks",2],["One to three months",1],["Three months or more",0]],
+    fact:"<b>The hard truth:</b> after about 30 days, buyers start reading a listing as 'something must be wrong with it.' Fresh presentation is how you reset that clock without cutting the price." },
+  { q:"What do that listing's photos actually show?",
+    a:[["Furnished rooms that feel lived in",2],["A mix — some furnished, some bare",1],["Empty rooms",0]],
+    fact:"<b>The hard truth:</b> empty rooms photograph cold and small. Buyers scroll straight past them — and stop on the rooms they can picture their own life in." },
+  { q:"Has the home been staged — physically or virtually?",
+    a:[["Yes, it's staged",2],["Partly — a room or two",1],["No staging at all",0]],
+    fact:"<b>The hard truth:</b> staging is what turns a floor plan into a home in a buyer's head. Ours is virtual: MLS-ready photos, a fraction of physical staging's cost, and no furniture ever moves." },
+  { q:"Who took the listing photos?",
+    a:[["A professional photographer",2],["Me — carefully",1],["Quick phone snapshots",0]],
+    fact:"<b>The hard truth:</b> the photos are the showing before the showing. They're also the cheapest upgrade a listing can get — cheaper than one price reduction, by a lot." }
+];
+var idx = 0, total = 0;
+var $ = function(id){ return document.getElementById(id); };
+var prog = $("progress");
+for (var i=0;i<QUESTIONS.length;i++){ var s=document.createElement("i"); prog.appendChild(s); }
+function markProgress(done){ var bars=prog.children; for (var j=0;j<bars.length;j++){ bars[j].className = j<done ? "on":""; } }
+function show(id){ var sc=document.querySelectorAll(".screen"); for (var j=0;j<sc.length;j++) sc[j].classList.remove("active"); $(id).classList.add("active"); }
+function renderQ(){
+  var item = QUESTIONS[idx];
+  $("q-kicker").textContent = "Question " + (idx+1) + " of " + QUESTIONS.length;
+  $("q-text").textContent = item.q;
+  var box = $("q-answers"); box.innerHTML = "";
+  $("q-insight").style.display = "none"; $("btn-next").style.display = "none";
+  item.a.forEach(function(pair){
+    var b = document.createElement("button"); b.className="answer"; b.textContent = pair[0];
+    b.onclick = function(){
+      total += pair[1];
+      var all = box.children; for (var k=0;k<all.length;k++) all[k].disabled = true;
+      b.style.borderColor = "var(--teal)"; b.style.background = "#EEF4F1";
+      $("q-insight").innerHTML = item.fact; $("q-insight").style.display = "block";
+      $("btn-next").textContent = idx === QUESTIONS.length-1 ? "See my score" : "Next question";
+      $("btn-next").style.display = "block";
+      markProgress(idx+1);
+    };
+    box.appendChild(b);
+  });
+}
+$("btn-start").onclick = function(){ show("scr-q"); renderQ(); };
+$("btn-next").onclick = function(){
+  idx++;
+  if (idx < QUESTIONS.length){ renderQ(); }
+  else {
+    markProgress(QUESTIONS.length);
+    var v, body;
+    if (total >= 6){ v = "This listing is presented well."; body = "Photos aren't the bottleneck here — which makes a staged hero shot a pure upgrade: the room a buyer falls for, before the showing. The first one is free; judge it against the photos you have."; }
+    else if (total >= 3){ v = "The photos are leaking showings."; body = "Somewhere between the empty rooms and the quick snapshots, buyers are scrolling past a home they'd love in person. One staged photo shows you the difference — the first is free."; }
+    else { v = "This listing is stalled on presentation."; body = "A long sit plus bare, unstaged photos reads to buyers as a problem home — even when the home is fine. Before any price talk, fix the pictures. Your first staged photo is free, and it's the fastest way to prove it."; }
+    $("r-score").textContent = "Your score: " + total + " of 8";
+    $("r-verdict").textContent = v;
+    $("r-body").textContent = body;
+    $("btn-email").href = "mailto:hello@sofritostudio.com?subject=" + encodeURIComponent("First free photo — Listing Check score " + total + "/8") + "&body=" + encodeURIComponent("Hi — I took the 60-Second Listing Check (score " + total + " of 8) and I'd like the free first staged photo. My listing photo is attached / linked here:\n\n");
+    show("scr-result");
+  }
+};
+</script>
+</body>
+</html>
