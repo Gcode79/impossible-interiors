@@ -488,6 +488,40 @@
         <button type="submit" class="btn">Send my free photo</button>
       </form>
       <p class="form-note">Your photo and details arrive by email; the staged photo returns by email. Prefer to email the photos yourself? <a href="mailto:hello@sofritostudio.com?subject=Virtual%20staging%20%E2%80%94%20photos%20for%20staging">hello@sofritostudio.com</a> works the same way.</p>
+      <div class="eq-block" id="enquiry">
+        <h3 class="eq-h">Ask about a room — or the free first photo</h3>
+        <p class="eq-sub">Two short fields. We reply by email, usually the same day.</p>
+        <div class="eq-card">
+          <form id="eq-form" novalidate>
+            <div class="eq-field" id="eqf-email">
+              <label for="eq-email">Email</label>
+              <input type="email" id="eq-email" name="email" autocomplete="email" placeholder="you@example.com">
+              <p class="eq-err">Enter the email we should reply to — a valid address, with an @ and a domain.</p>
+            </div>
+            <div class="eq-field" id="eqf-message">
+              <label for="eq-message">What are you looking to transform?</label>
+              <textarea id="eq-message" name="message" placeholder="A room, a listing, a whole house — a line or two is plenty."></textarea>
+              <p class="eq-err">Tell us in a line or two what you'd like transformed — this can't be empty.</p>
+            </div>
+            <div class="eq-field" id="eqf-name">
+              <label for="eq-name">Name <span class="eq-opt">(optional)</span></label>
+              <input type="text" id="eq-name" name="name" autocomplete="name" placeholder="Only if you'd like us to use it">
+              <p class="eq-err"></p>
+            </div>
+            <div class="eq-hp" aria-hidden="true"><label>Company<input type="text" id="eq-company" name="company" tabindex="-1" autocomplete="off"></label></div>
+            <button type="submit" class="btn" id="eq-send">Send enquiry</button>
+          </form>
+          <div class="eq-state eq-ok" id="eq-ok" role="status" hidden>
+            <h4>Received — thank you.</h4>
+            <p>Your enquiry is recorded and we'll reply to the email you gave us.</p>
+          </div>
+          <div class="eq-state eq-fail" id="eq-fail" role="alert" hidden>
+            <h4>That didn't go through — your enquiry was not sent.</h4>
+            <p>Nothing was recorded. Email us instead — it reaches the same desk: <a href="mailto:hello@sofritostudio.com?subject=Enquiry%20—%20ii.sofritostudio.com">hello@sofritostudio.com</a>.</p>
+          </div>
+          <p class="eq-alt">Prefer email? <a href="mailto:hello@sofritostudio.com?subject=Enquiry%20—%20ii.sofritostudio.com" id="eq-mailto">hello@sofritostudio.com</a> — the email door stays open either way.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -793,6 +827,7 @@ function openCard(kind, opener){
     slot.appendChild(h);
     park($(".free-form"));
     var note = $(".form-note"); if (note) parkAfter(note);
+    var eqb = $("#enquiry"); if (eqb) parkEq(eqb);
   } else if (kind === "quiz") {
     var q = document.createElement("div");
     q.innerHTML = '<p class="eyebrow">The 60-Second Listing Check</p><h2 id="fl-card-h">Are your listing photos helping the sale — or holding it?</h2>';
@@ -805,6 +840,10 @@ function openCard(kind, opener){
   var f = card.querySelector("input, button.qz-start, button:not(.fl-close)");
   if (f) f.focus();
 }
+function parkEq(node){ /* the enquiry block rides the card with the form — the card's enquiry option */
+  home.eqNode = node; home.eqParent = node.parentNode; home.eqNext = node.nextSibling;
+  slot.appendChild(node);
+}
 function parkAfter(node){ /* keep the form's note with the form while it rides the card */
   home.note = node; home.noteParent = node.parentNode; home.noteNext = node.nextSibling;
   slot.appendChild(node);
@@ -815,6 +854,7 @@ function closeCard(){
   setTimeout(function(){
     card.hidden = true;
     if (home && home.note) { if (home.noteNext) home.noteParent.insertBefore(home.note, home.noteNext); else home.noteParent.appendChild(home.note); }
+    if (home && home.eqNode) { if (home.eqNext) home.eqParent.insertBefore(home.eqNode, home.eqNext); else home.eqParent.appendChild(home.eqNode); }
     unpark();
     slot.innerHTML = "";
     if (lastFocus && lastFocus.focus) lastFocus.focus();
@@ -846,5 +886,57 @@ $$('a[href="#listing-check"]').forEach(function(a){
 })();
 </script>
 
+
+<script id="enquiry-js">
+(function(){
+"use strict";
+var form = document.getElementById("eq-form"); if (!form) return;
+var send = document.getElementById("eq-send");
+var okEl = document.getElementById("eq-ok"), failEl = document.getElementById("eq-fail");
+var idem = null;
+function $(id){ return document.getElementById(id); }
+function track(name){ if (window.umami && window.umami.track) window.umami.track(name); }
+function mark(fid, bad, msg){
+  var f = $(fid); f.classList.toggle("invalid", !!bad);
+  if (msg) { var e = f.querySelector(".eq-err"); if (e) e.textContent = msg; }
+}
+function show(el){ if (!el) return; el.hidden = false; requestAnimationFrame(function(){ el.classList.add("show"); }); }
+function hide(el){ if (!el) return; el.classList.remove("show"); el.hidden = true; }
+$("eq-mailto").addEventListener("click", function(){ track("ii_email_clicked"); });
+var failMailto = failEl.querySelector("a"); if (failMailto) failMailto.addEventListener("click", function(){ track("ii_email_clicked"); });
+form.addEventListener("submit", function(e){
+  e.preventDefault(); hide(okEl); hide(failEl);
+  var em = $("eq-email").value.trim(), ms = $("eq-message").value.trim(), nm = $("eq-name").value.trim();
+  var badE = !/.+@.+\..+/.test(em) || /\s/.test(em), badM = !ms;
+  mark("eqf-email", badE); mark("eqf-message", badM); mark("eqf-name", false);
+  if (badE || badM) return; /* validation stops the submit: no event, no request, entries intact */
+  if (!idem) idem = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : "eq-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
+  track("ii_enquiry_started");
+  send.disabled = true; send.textContent = "Sending\u2026";
+  fetch("/api/enquiry", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Idempotency-Key": idem },
+    body: JSON.stringify({ email: em, message: ms, name: nm, company: $("eq-company").value })
+  }).then(function(r){
+    return r.json().catch(function(){ return null; }).then(function(j){ return { status: r.status, body: j }; });
+  }).then(function(res){
+    send.disabled = false; send.textContent = "Send enquiry";
+    if (res.status === 200 && res.body && res.body.status === "accepted") {
+      if (!res.body.duplicate) track("ii_enquiry_accepted"); /* only on the accepted response, never re-fired on a duplicate */
+      show(okEl); idem = null; form.reset();
+    } else if (res.status === 422 && res.body && res.body.errors) {
+      if (res.body.errors.email) mark("eqf-email", true, res.body.errors.email);
+      if (res.body.errors.message) mark("eqf-message", true, res.body.errors.message);
+      if (res.body.errors.name) mark("eqf-name", true, res.body.errors.name);
+    } else {
+      show(failEl); /* 503 / network failure: honest failure state, mailto offered, no success shown */
+    }
+  }).catch(function(){
+    send.disabled = false; send.textContent = "Send enquiry";
+    show(failEl);
+  });
+});
+})();
+</script>
 </body>
 </html>
