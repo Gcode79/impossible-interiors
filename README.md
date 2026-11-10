@@ -29,7 +29,7 @@ The end-to-end flow, as it actually works today:
 4. **Order** — the order is agreed by email at the published prices. There is no on-site checkout.
 5. **Staging and delivery** — the photos are staged and delivered through the venture's fulfillment path (see "Fulfillment"), back within 24 hours, each photo labeled "Virtually Staged."
 
-A tracked enquiry form — a compact email-and-message form backed by its own endpoint and durable store — exists as a filed design-and-endpoint proposal (the Proof Campaign site-mod package). It is **not** built and **not** live, and nothing on the page depends on it.
+A tracked enquiry form — a compact email-and-message form backed by its own endpoint and durable store — has been **built as a candidate** on the `feat/enquiry-form-build-20261108` branch (draft PR #1) and proven locally. It is **not merged and not live**: the form ships switched off, and nothing on the live page depends on it. Turning it on is a separate, gated enablement decision that has not been taken.
 
 ## Architecture
 
@@ -91,7 +91,7 @@ Named honestly — the open items around this site:
 
 - **Concept B3 is accepted, not deployed.** The redesign concept (the B line) was visually accepted on 2026-11-04. Acceptance covered the concept only: it does not verify the build, does not prove any page behavior, and authorizes no deployment. The live site remains the build in this repo until a separate, approved deploy says otherwise.
 - **The first-photo form's delivery is unverified.** The form on the home page posts to a form-relay service whose activation for the venture's mailbox has never been proven with a test submission. Until it is proven end-to-end, email (the mailto path) is the enquiry door the venture stands behind, and the form is not described anywhere as a working door.
-- **The tracked enquiry form is a proposal.** A compact enquiry form with its own endpoint, durable record, and counted conversions has been designed and specified (mock-up + endpoint contract). It is not wired, and the live page does not carry it.
+- **The tracked enquiry form is built but not live.** The compact enquiry form (own endpoint, durable record, counted conversions) exists as a locally proven candidate in draft PR #1, switched off. It is not merged, the live page does not carry it, and its enablement awaits independent QA review and a separate recorded decision.
 
 ## Build and deployment
 
