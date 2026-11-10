@@ -29,24 +29,27 @@ The end-to-end flow, as it actually works today:
 4. **Order** — the order is agreed by email at the published prices. There is no on-site checkout.
 5. **Staging and delivery** — the photos are staged and delivered through the venture's fulfillment path (see "Fulfillment"), back within 24 hours, each photo labeled "Virtually Staged."
 
-A tracked enquiry form — a compact email-and-message form backed by its own endpoint and durable store — exists as a filed design-and-endpoint proposal (the Proof Campaign site-mod package). It is **not** built and **not** live, and nothing on the page depends on it.
+A tracked enquiry form — a compact email-and-message form backed by its own endpoint and durable store (the Proof Campaign site-mod package) — is **built in this source and not enabled live**: the form, the Pages Function endpoint, and the database schema are in the tree, no database is bound yet, and the live page does not carry the form as a working door. Enablement is a separate, recorded step (see `docs/enquiry-endpoint.md`). Until it completes, nothing on the live page depends on it and the mailto path is the enquiry door this site stands behind.
 
 ## Architecture
 
-A static site: plain HTML, CSS, and vanilla JavaScript, served as files. No framework, no build step, no dependencies, no server-side code, no database. All pages share one stylesheet; each page carries its own small inline script (the home page's comparison slider, pop-out cards, and scroll-reveal motion layer; the quiz's scoring).
+A static site: plain HTML, CSS, and vanilla JavaScript, served as files. No framework, no build step, no dependencies. One server-side piece exists in source: the enquiry endpoint (a single Cloudflare Pages Function over a D1 database), built but not enabled — the deployed site runs with no bindings until the enablement step in `docs/enquiry-endpoint.md` is recorded. All pages share one stylesheet; each page carries its own small inline script (the home page's comparison slider, pop-out cards, and scroll-reveal motion layer; the quiz's scoring).
 
 **Which build this source is:** the LIVE build — the Feeling Standard build deployed to Cloudflare Pages production on 2026-11-03 (deployment f2a3076b), verified file-for-file against the deployed bundle when this repository was created. It is not the accepted redesign concept (see "Validation and known requirements").
 
 ### Main modules — the full tree
 
 - `README.md` — this file.
-- `index.html` — the home page: offer, before/after samples and comparison slider, pricing, the first-photo form, FAQ, and the pop-out cards that bring pricing, the quiz, and the form to the visitor in place.
+- `index.html` — the home page: offer, before/after samples and comparison slider, pricing, the first-photo form, the enquiry form (built, not enabled live), FAQ, and the pop-out cards that bring pricing, the quiz, and the forms to the visitor in place.
 - `quiz.html` — the "Is virtual staging a good fit for your listing?" check: six questions, instant result, no email gate.
 - `robots.txt` — crawler rules.
 - `sitemap.xml` — the page list for search engines.
 - `virtual-staging-cost/index.html` — the pricing guide: what virtual staging costs and how it compares with physical staging.
 - `virtual-staging-disclosure-guide/index.html` — the disclosure guide: how to label virtually staged photos and stay within MLS rules.
 - `assets/style.css` — the shared stylesheet for every page.
+- `functions/api/enquiry.js` — the enquiry endpoint (a Pages Function): validates, durably records to D1, and only then confirms. Built, not enabled (no binding until the enablement step).
+- `migrations/0001_ii_enquiries.sql` — the `ii_enquiries` table schema, applied to the `ii-enquiries` D1 database at enablement.
+- `docs/enquiry-endpoint.md` — the enquiry build/enablement record: what is in the source, why the notification leg is unwired, and the enablement checklist.
 - `assets/ii-emblem.png` — the venture's emblem, used in page headers and as the photos' corner mark.
 - `assets/sample-before.jpg` / `assets/sample-after.jpg` — the hero before/after pair for the comparison slider.
 - `assets/sample-living-before.jpg` / `assets/sample-living-after.jpg` — living-room sample pair.
@@ -73,7 +76,7 @@ then open http://localhost:8000. Serve it over HTTP rather than opening the file
 
 ## Environment and secrets
 
-**None.** The site has no environment variables, no bindings, and no secrets of its own — the Cloudflare Pages project carries no env vars and no attached stores, and the source contains no keys or tokens.
+**None in force.** The site has no environment variables and no secrets of its own, and the source contains no keys or tokens. The Cloudflare Pages project currently carries no env vars and no attached stores; the one binding the source expects — `ENQUIRY_DB`, the `ii-enquiries` D1 database — is attached only at the recorded enablement step (see `docs/enquiry-endpoint.md`).
 
 The one external endpoint named in the source is the first-photo form's action, a form-relay URL (formsubmit.co) printed in `index.html`. It is public by design — it ships in the served HTML — and is not a credential.
 
@@ -91,7 +94,7 @@ Named honestly — the open items around this site:
 
 - **Concept B3 is accepted, not deployed.** The redesign concept (the B line) was visually accepted on 2026-11-04. Acceptance covered the concept only: it does not verify the build, does not prove any page behavior, and authorizes no deployment. The live site remains the build in this repo until a separate, approved deploy says otherwise.
 - **The first-photo form's delivery is unverified.** The form on the home page posts to a form-relay service whose activation for the venture's mailbox has never been proven with a test submission. Until it is proven end-to-end, email (the mailto path) is the enquiry door the venture stands behind, and the form is not described anywhere as a working door.
-- **The tracked enquiry form is a proposal.** A compact enquiry form with its own endpoint, durable record, and counted conversions has been designed and specified (mock-up + endpoint contract). It is not wired, and the live page does not carry it.
+- **The tracked enquiry form is built, not enabled.** The form, its endpoint, and its durable store's schema are in this source (feel-passed 2026-11-08; local end-to-end proof filed with its build PR). No D1 database is created or bound yet, so the live page does not carry the form as a working door; enablement is a separate recorded step. Its notification leg is additionally unwired by design: it waits on the fleet's sender decision and $0-clearance account evidence, and the enquiry record never depends on it.
 
 ## Build and deployment
 

@@ -291,3 +291,29 @@ table{border-collapse:collapse;width:100%}
 .guarantee-line{margin-top:.4rem;font-size:1.05rem}
 
 .sheet-line{margin-top:.4rem;font-size:1.05rem}
+
+/* --- Enquiry form (site-mod step 2 build, 2026-11-08; endpoint contract in docs/enquiry-endpoint.md) --- */
+.eq-block{margin-top:2.2rem}
+.eq-h{font-size:1.35rem;margin:0 0 .3rem}
+.eq-sub{font-style:italic;color:var(--muted);margin:0 0 1.1rem}
+.eq-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px 22px 24px;box-shadow:0 14px 40px rgba(0,0,0,.12);max-width:620px}
+.eq-card label{display:block;font-weight:600;margin:1rem 0 .35rem}
+.eq-card label .eq-opt{font-weight:400;font-style:italic;color:var(--muted)}
+.eq-card input[type="text"],.eq-card input[type="email"],.eq-card textarea{width:100%;padding:.65rem .75rem;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--text);font:inherit}
+.eq-card textarea{min-height:96px;resize:vertical}
+.eq-err{display:none;color:#8C3B22;font-size:.88rem;margin:.4rem 0 0}
+.eq-field.invalid input,.eq-field.invalid textarea{border-color:#8C3B22}
+.eq-field.invalid .eq-err{display:block}
+.eq-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.eq-card .btn{margin-top:1.3rem;cursor:pointer}
+.eq-card .btn[disabled]{opacity:.55;cursor:default}
+.eq-state{margin-top:1.2rem;border-radius:12px;padding:16px;line-height:1.5;opacity:0;transform:translateY(12px);transition:opacity .42s var(--ease),transform .42s var(--ease)}
+.eq-state.show{opacity:1;transform:none}
+.eq-state h4{margin:0 0 6px;font-size:1.05rem}
+.eq-state p{margin:0}
+.eq-ok{background:#EEF4EE;border:1px solid #2F5D3A}
+.eq-fail{background:#F8EEE9;border:1px solid #8C3B22}
+.eq-fail a,.eq-alt a{color:var(--brass-deep)}
+.eq-alt{margin:1.1rem 0 0}
+.fl-card .eq-block{margin-top:1.4rem}
+.fl-card .eq-card{box-shadow:none;max-width:none}
