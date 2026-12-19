@@ -1,0 +1,34 @@
+patching file assets/style.css
+index.html: OK
+assets/style.css: OK
+156.0.8078.79
+baseline 320 {'nowrap': 'nowrap', 'page': 374, 'card': 0, 'right': 350}
+baseline 340 {'nowrap': 'nowrap', 'page': 374, 'card': 0, 'right': 350}
+baseline 360 {'nowrap': 'nowrap', 'page': 374, 'card': 0, 'right': 350}
+baseline 375 {'nowrap': 'nowrap', 'page': 375, 'card': 0, 'right': 350}
+baseline 390 {'nowrap': 'nowrap', 'page': 390, 'card': 0, 'right': 350}
+baseline 719 {'nowrap': 'nowrap', 'page': 719, 'card': 0, 'right': 675}
+baseline 720 {'nowrap': 'nowrap', 'page': 720, 'card': 0, 'right': 392}
+baseline 768 {'nowrap': 'nowrap', 'page': 768, 'card': 0, 'right': 421}
+baseline 1280 {'nowrap': 'nowrap', 'page': 1280, 'card': 0, 'right': 709}
+/workspace/work/tmpy3qsl6ak 320 reload changed key True pricing overflow 0
+fallback That didn't go through — nothing was recorded. Check your connection and try again, or email the photo to hello@sofritostudio.com. 0
+same retry True receipt Got it — your photo is with us. Your reference is QA-123. A confirmation email is on its way, and the staged photo comes back to your email within 24 hours. {'x': 58.9921875, 'y': 370.6796875, 'width': 256.015625, 'height': 172.09375}
+reopen receipt False width 374
+candidate 320 {'nowrap': 'normal', 'page': 320, 'card': 0, 'right': 276}
+candidate 340 {'nowrap': 'normal', 'page': 340, 'card': 0, 'right': 296}
+candidate 360 {'nowrap': 'normal', 'page': 360, 'card': 0, 'right': 316}
+candidate 375 {'nowrap': 'normal', 'page': 375, 'card': 0, 'right': 331}
+candidate 390 {'nowrap': 'normal', 'page': 390, 'card': 0, 'right': 346}
+candidate 719 {'nowrap': 'normal', 'page': 719, 'card': 0, 'right': 675}
+candidate 720 {'nowrap': 'normal', 'page': 720, 'card': 0, 'right': 392}
+candidate 768 {'nowrap': 'normal', 'page': 768, 'card': 0, 'right': 421}
+candidate 1280 {'nowrap': 'normal', 'page': 1280, 'card': 0, 'right': 709}
+ii-verify 320 reload changed key True pricing overflow 0
+fallback We couldn't confirm receipt. Retry here with the same photo, or email hello@sofritostudio.com to check before sending another copy. 1
+same retry True receipt Your photo was received. Your reference is QA-123. Keep this receipt. For help, email hello@sofritostudio.com. {'x': 31.9921875, 'y': 227.3671875, 'width': 256.015625, 'height': 124.0625}
+reopen receipt True width 320
+ii-verify 375 reload changed key True pricing overflow 0
+fallback We couldn't confirm receipt. Retry here with the same photo, or email hello@sofritostudio.com to check before sending another copy. 1
+same retry True receipt Your photo was received. Your reference is QA-123. Keep this receipt. For help, email hello@sofritostudio.com. {'x': 33.640625, 'y': 254.2734375, 'width': 307.71875, 'height': 124.0625}
+reopen receipt True width 375
