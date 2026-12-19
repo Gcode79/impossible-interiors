@@ -1,0 +1,6 @@
+156.0.8078.79
+Traceback (most recent call last):
+  File "/workspace/work/live/intake_check.py", line 47, in <module>
+    assert page.locator('#fl-slot #ff-sent').is_visible(),errors
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: []

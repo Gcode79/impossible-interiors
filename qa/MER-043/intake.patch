@@ -1,0 +1,80 @@
+--- a/index.html
++++ b/index.html
+@@ -794,6 +794,7 @@
+ }
+ function unpark(){
+   if (!home) return;
++  if (home.receipt) home.anchor.replaceWith(home.receipt);
+   if (home.next) home.parent.insertBefore(home.node, home.next); else home.parent.appendChild(home.node);
+   home = null;
+ }
+@@ -806,6 +807,11 @@
+     h.innerHTML = '<p class="eyebrow">Start here</p><h2 id="fl-card-h">Your first photo is free</h2><p class="lede" style="font-size:1.02rem">Send one photo from a live listing. It comes back staged — overlay-checked, labeled for your MLS, original beside it — within 24 hours, by email. Judge that one before you spend anything.</p>';
+     slot.appendChild(h);
+     park($(".free-form"));
++    var receipt = $("#ff-sent");
++    home.receipt = receipt;
++    home.anchor = document.createComment("intake receipt");
++    receipt.parentNode.insertBefore(home.anchor, receipt);
++    slot.appendChild(receipt);
+     var note = $(".form-note"); if (note) parkAfter(note);
+   } else if (kind === "quiz") {
+     var q = document.createElement("div");
+@@ -909,6 +915,15 @@
+     btn.textContent = "Send my free photo";
+   }
+ 
++  function showUnconfirmed() {
++    showError("We couldn't confirm receipt. Retry here with the same photo, or ");
++    var link = document.createElement("a");
++    link.href = "mailto:hello@sofritostudio.com?subject=Photo%20intake%20check";
++    link.textContent = "email hello@sofritostudio.com to check";
++    errBox.appendChild(link);
++    errBox.appendChild(document.createTextNode(" before sending another copy."));
++  }
++
+   form.addEventListener("submit", function (e) {
+     e.preventDefault();
+     errBox.hidden = true;
+@@ -925,16 +940,17 @@
+       })
+       .then(function (out) {
+         if (out.res.ok && out.body && out.body.status === "accepted") {
+-          /* Move the sent panel with the form if it is parked in the card. */
+-          var slot = document.getElementById("fl-slot");
+-          if (slot && form.parentNode === slot) slot.appendChild(sentBox);
+-          sentBox.innerHTML =
+-            "<strong>Got it — your photo is with us.</strong> Your reference is <strong>" +
+-            out.body.ref +
+-            "</strong>. A confirmation email is on its way, and the staged photo comes back to your email within 24 hours." +
+-            (out.body.duplicate
+-              ? " This send matched the one already with us — nothing was doubled."
+-              : "");
++          sentBox.textContent = "";
++          var receipt = document.createElement("strong");
++          receipt.textContent = "Your photo was received.";
++          sentBox.appendChild(receipt);
++          if (typeof out.body.ref === "string" && out.body.ref.trim()) {
++            sentBox.appendChild(document.createTextNode(" Your reference is " + out.body.ref + "."));
++          }
++          if (out.body.duplicate) {
++            sentBox.appendChild(document.createTextNode(" We already have this submission. No need to send it again."));
++          }
++          sentBox.appendChild(document.createTextNode(" Keep this receipt. For help, email hello@sofritostudio.com."));
+           sentBox.style.display = "block";
+           form.style.display = "none";
+           if (window.umami && umami.track) {
+@@ -944,11 +960,11 @@
+           var msgs = Object.keys(out.body.errors).map(function (k) { return out.body.errors[k]; });
+           showError(msgs.join(" "));
+         } else {
+-          showError("That didn't go through — nothing was recorded. Try again, or email the photo to hello@sofritostudio.com.");
++          showUnconfirmed();
+         }
+       })
+       .catch(function () {
+-        showError("That didn't go through — nothing was recorded. Check your connection and try again, or email the photo to hello@sofritostudio.com.");
++        showUnconfirmed();
+       });
+   });
+ })();

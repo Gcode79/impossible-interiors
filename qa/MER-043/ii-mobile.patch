@@ -1,0 +1,26 @@
+From 76c795cd093455c35900f144ffbf8f517ab2d6b3 Mon Sep 17 00:00:00 2001
+From: Joshua Ortiz <joshortiz56@gmail.com>
+Date: Fri, 18 Dec 2026 18:07:02 -1000
+Subject: [PATCH] Allow first-order offer to wrap on narrow pricing cards
+ (MER-043)
+
+---
+ assets/style.css | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/assets/style.css b/assets/style.css
+index 130f692..ca3ad2a 100644
+--- a/assets/style.css
++++ b/assets/style.css
+@@ -177,7 +177,7 @@ table{border-collapse:collapse;width:100%}
+   text-align:left;padding:.6rem .4rem;border-bottom:1px solid #3A3E46;font-size:1.02rem;
+ }
+ .price-card tr:last-child th,.price-card tr:last-child td{border-bottom:none}
+-.price-card td{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
++.price-card td{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+ .compare{
+   background:var(--paper);border:1px solid var(--line);border-radius:.6rem;
+   padding:1.5rem 1.5rem 1.3rem;
+-- 
+2.56.1
+
