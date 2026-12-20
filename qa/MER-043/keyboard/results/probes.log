@@ -1,0 +1,14 @@
++ cd work/ii-current/qa/MER-043/keyboard
++ sha256sum -c SHA256SUMS
+README.md: OK
+focus.patch: OK
+keyboard.py: OK
+verify.py: OK
++ python3 verify.py ../../../../ii-recovery --hash-only
+PASS input and patched byte identity
++ echo valid=0
+valid=0
++ python3 verify.py ../../.. --hash-only
+Unrecognized offline capture. Stop and reconcile index.html
++ echo stale=1
+stale=1

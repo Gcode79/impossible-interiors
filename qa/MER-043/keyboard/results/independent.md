@@ -1,0 +1,3 @@
+## II bc86a25f3820380fe81159deeb12b0af6fd2f348
+
+PASS for offline artifact integrity only. All four manifest entries match. Recovery fixture applies cleanly with exact result. Repository root refused. sha256sum ../ii-keyboard/index.html independently matched the verifier's expected patched bytes. Diff confines changes to QA. The supplied Chromium script covers two width/motion pairs, initial focus, wrap, Escape, retry and receipt. No corresponding browser output found in work/*.log or work/*/*.log at review. Delayed response after Escape or quiz switch is untested by this script. No browser rerun, external activity or release approval. Preserve hold and rollback 692d9cc3.

@@ -1,0 +1,9 @@
+Chromium 156.0.8078.79
+360 reduce initial focus A btn small
+Traceback (most recent call last):
+  File "/workspace/work/ii-current/qa/MER-043/keyboard/keyboard.py", line 48, in <module>
+    focused('ff-name')
+  File "/workspace/work/ii-current/qa/MER-043/keyboard/keyboard.py", line 34, in focused
+    assert actual == name, (name,actual)
+           ^^^^^^^^^^^^^^
+AssertionError: ('ff-name', '')
