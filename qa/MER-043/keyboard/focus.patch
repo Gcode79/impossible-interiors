@@ -1,0 +1,60 @@
+--- a/index.html
++++ b/index.html
+@@ -822,8 +822,10 @@
+   card.hidden = false;
+   requestAnimationFrame(function(){ scrim.classList.add("open"); card.classList.add("open"); });
+   document.body.classList.add("fl-locked");
+-  var f = card.querySelector("input, button.qz-start, button:not(.fl-close)");
+-  if (f) f.focus();
++  var f = kind === "form" ? $("#ff-name", card) : $("button.qz-start", card);
++  if (!f || f.disabled || !f.getClientRects().length) f = $("#ff-sent", card);
++  if (!f || !f.getClientRects().length) f = closeBtn;
++  f.focus();
+ }
+ function parkAfter(node){ /* keep the form's note with the form while it rides the card */
+   home.note = node; home.noteParent = node.parentNode; home.noteNext = node.nextSibling;
+@@ -845,10 +847,13 @@
+ document.addEventListener("keydown", function(e){
+   if (e.key === "Escape" && card.classList.contains("open")) closeCard();
+   if (e.key === "Tab" && card.classList.contains("open")) { /* simple focus trap */
+-    var f = $$("button, a[href], input, [tabindex]", card).filter(function(el){ return !el.disabled && el.offsetParent !== null; });
++    var f = $$("button, a[href], input, select, textarea, iframe, [tabindex]", card).filter(function(el){
++      return el.tabIndex >= 0 && !el.disabled && el.getClientRects().length && getComputedStyle(el).visibility !== "hidden";
++    });
+     if (!f.length) return;
+     var first = f[0], last = f[f.length - 1];
+-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
++    if (!card.contains(document.activeElement)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
++    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+   }
+ });
+@@ -956,9 +961,20 @@
+     }
+   }
+
++  function focusResult(node) {
++    node.tabIndex = -1;
++    // A response can arrive after Escape or while the quiz is open.
++    if (form.closest("#fl-card.open") || (!form.closest("#fl-card") &&
++        !document.querySelector("#fl-card.open") &&
++        (document.activeElement === document.body || form.contains(document.activeElement)))) {
++      node.focus();
++    }
++  }
++
+   function showError(msg) {
+     errBox.textContent = msg;
+     errBox.hidden = false;
++    focusResult(errBox);
+     btn.disabled = false;
+     btn.textContent = "Send my free photo";
+   }
+@@ -1027,6 +1043,7 @@
+         sentBox.appendChild(document.createTextNode(" Keep this receipt. For help, email hello@sofritostudio.com."));
+         sentBox.style.display = "block";
+         form.style.display = "none";
++        focusResult(sentBox);
+         if (window.umami && umami.track && !body.duplicate) {
+           try { umami.track("ii_intake_accepted", { duplicate: false }); } catch (_) {}
+         }
