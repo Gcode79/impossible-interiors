@@ -100,7 +100,45 @@ deploy from it would regress the live intake form. Any further conversion-
 readiness edits to index.html/style.css should wait for the reconciliation
 decision (make the repo match live, or re-baseline deliberately).
 
-## 7. Classification summary
+## 7. Deployment provenance — resolved read-only via Cloudflare API (2026-12-20)
+
+Read-only inspection (pages_get, pages_deployments_list, one metadata-only D1
+query; no row data touched, nothing changed):
+
+- `acf16f17` and `692d9cc3` are NOT Git commits — `git cat-file -t` rejects both
+  and they appear in no branch. They are Cloudflare Pages deployment short_ids:
+  - acf16f17 = acf16f17-bf48-4a18-a257-42b55fe78bcf, CURRENT production
+    deployment, created 2026-12-17T11:10:30Z, trigger `ad_hoc` (direct upload;
+    clone_repo/build stages idle; branch label "main" with EMPTY commit_hash),
+    aliased to https://ii.sofritostudio.com, uses_functions=true, bound to KV
+    INTAKE_PHOTOS (09feb873…) and D1 INTAKE_DB (006fc316-…).
+  - 692d9cc3 = a prior production deployment, 2026-12-04T11:02:31Z, ad_hoc, no
+    alias — TRANSFER.md's rollback target; still present in deployment history
+    (22 deployments listed), so rollback remains available.
+- Project config `destination_dir: "site"` — the deploy source tree carries a
+  `site/` subdirectory. This repo serves from its root, so the production
+  source is NOT this repository's tree.
+- Every deployment since 2026-10-29 is ad_hoc with no commit metadata. Only the
+  2026-10-25/26 deployments carry commit hashes (c772bb84…, 2a26dc31…,
+  92135d15…, 599b5c57…, 54a47fdf…, 3b976bcb…) — none of them exist in this
+  repo's history. The README's cited deployment f2a3076b IS in the history
+  (2026-11-04T02:25Z), corroborating the README's build claim at repo creation.
+- Timeline: production moved past this repo via the 2026-12-04 uploads
+  (beacba37 → 057afed2 → 692d9cc3, with preview journey-correction-20261204b)
+  and the 2026-12-17 uploads (fc9da324 → 3194c93b → e841a9d7 → acf16f17).
+- Live D1 INTAKE_DB (metadata only): tables `_cf_KV`, `ii_free_photo_enquiries`
+  — NOT this repo's `ii_enquiries` (migrations/0001). No `_d1_migrations` table,
+  so TRANSFER.md's "migration 0002" cannot be confirmed from the live database;
+  it is presumably a migration file in the unseen source tree.
+
+Authoritative relationship established: deployed site ← deployment acf16f17
+(direct upload, no Git binding) ← a source tree with a `site/` directory whose
+identity and revision are NOT recorded anywhere reachable from this repo or the
+Pages records (commit_hash empty). Rollback 692d9cc3 preserved. The repo cannot
+currently reconstruct the deployed bytes; the reconciliation decision remains
+reserved and now has this provenance as input.
+
+## 8. Classification summary
 
 - Manifest hash integrity: LOCALLY VERIFIED (17/17).
 - Patch applicability to live bytes: LOCALLY VERIFIED.
@@ -109,4 +147,8 @@ decision (make the repo match live, or re-baseline deliberately).
   index.html no longer matches its snapshot hash).
 - Browser behavior PASS claims: AUTHOR-CLAIMED, internally consistent, not
   re-run (no authorized Playwright/Chromium here).
+- Deployment provenance (acf16f17 / 692d9cc3 identity, bindings, rollback):
+  INDEPENDENTLY VERIFIED read-only against the Cloudflare API (§7).
+- Deployed-bytes reconstruction from any known source: NOT POSSIBLE today —
+  production was a direct upload with no recorded commit or source tree.
 - Repo↔live reconciliation: OPEN — reserved owner decision.
