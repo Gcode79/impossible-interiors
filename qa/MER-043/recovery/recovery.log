@@ -1,0 +1,6 @@
+Chromium 156.0.8078.79
+PASS double-submit, timeout, abort, email fallback and re-enable
+PASS reload with same data, malformed reply and stable multipart/header identity
+PASS same filename and size, changed bytes, explicit cancel/confirm and original identity restoration
+PASS second tab uses same identity, duplicate reference survives reopening
+PASS no raw fixture details in browser storage, 320px layout

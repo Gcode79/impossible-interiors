@@ -1,0 +1,185 @@
+--- a/index.html
++++ b/index.html
+@@ -880,13 +880,61 @@
+   var errBox = document.getElementById("ff-error");
+   var sentBox = document.getElementById("ff-sent");
+ 
+-  /* One idempotency identity per form load: a double-click, a retried
+-     fetch, or a refreshed resubmit is the same enquiry, not two. */
+-  var intakeKey =
+-    window.crypto && crypto.randomUUID
+-      ? crypto.randomUUID()
+-      : "k" + Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
+-  if (keyField) keyField.value = intakeKey;
++  /* Derive the retry key from this browser's random salt and the exact
++     submission, including the photo bytes. No photo, contact details or
++     unsalted fingerprint is persisted. The API must still enforce uniqueness. */
++  var saltSlot = "ii.intake.salt.v1";
++  var pendingSlot = "ii.intake.pending.v1";
++  var retryWindow = 24 * 60 * 60 * 1000;
++  var memorySalt, memoryPending;
++  var busy = false;
++
++  function browserSalt() {
++    var now = Date.now();
++    var salt = memorySalt;
++    try {
++      var saved = JSON.parse(localStorage.getItem(saltSlot));
++      if (saved && typeof saved.value === "string" && saved.until > now) salt = saved;
++    } catch (_) {}
++    if (!salt || salt.until <= now) {
++      salt = { value: Array.from(crypto.getRandomValues(new Uint8Array(32))).join("-") };
++    }
++    salt.until = now + retryWindow;
++    memorySalt = salt;
++    try { localStorage.setItem(saltSlot, JSON.stringify(salt)); } catch (_) {}
++    return salt.value;
++  }
++
++  function pendingKey() {
++    var pending = memoryPending;
++    try { pending = pending || JSON.parse(sessionStorage.getItem(pendingSlot)); } catch (_) {}
++    return pending && pending.until > Date.now() ? pending.key : null;
++  }
++
++  function setPending(key) {
++    memoryPending = key ? { key: key, until: Date.now() + retryWindow } : null;
++    try {
++      if (key) sessionStorage.setItem(pendingSlot, JSON.stringify(memoryPending));
++      else sessionStorage.removeItem(pendingSlot);
++    } catch (_) {}
++  }
++
++  async function retryKey(data, signal) {
++    var salt = navigator.locks
++      ? await navigator.locks.request(saltSlot, { signal: signal }, browserSalt)
++      : browserSalt();
++    var photo = data.get("photo");
++    var hash = await crypto.subtle.digest("SHA-256", await photo.arrayBuffer());
++    var payload = [salt, data.get("name"), data.get("email"), data.get("listing_link"), Array.from(new Uint8Array(hash))];
++    var bytes = new Uint8Array(await crypto.subtle.digest("SHA-256",
++      new TextEncoder().encode(JSON.stringify(payload))));
++    // Preserve the original UUID-shaped transport contract.
++    bytes[6] = (bytes[6] & 15) | 64;
++    bytes[8] = (bytes[8] & 63) | 128;
++    return Array.from(bytes.slice(0, 16), function (n, i) {
++      return ([4, 6, 8, 10].includes(i) ? "-" : "") + n.toString(16).padStart(2, "0");
++    }).join("");
++  }
+ 
+   /* Turnstile hook — CONFIG-GATED OFF. The Sofrito widget's site key is
+      public in the pivot site's pages, but whether that widget's domain
+@@ -924,48 +972,77 @@
+     errBox.appendChild(document.createTextNode(" before sending another copy."));
+   }
+ 
+-  form.addEventListener("submit", function (e) {
++  form.addEventListener("submit", async function (e) {
+     e.preventDefault();
++    if (busy || form.style.display === "none") return;
++    var data = new FormData(form);
++    if (data.get("photo").size > 20 * 1024 * 1024) {
++      showError("Please choose a photo up to 20 MB.");
++      return;
++    }
++    busy = true;
+     errBox.hidden = true;
++    var fields = Array.from(form.querySelectorAll("input:not([disabled])"));
++    fields.forEach(function (field) { field.disabled = true; });
+     btn.disabled = true;
+     btn.textContent = "Sending…";
+-    var data = new FormData(form);
+-    fetch("/api/intake", {
+-      method: "POST",
+-      headers: { "Idempotency-Key": intakeKey, "X-II-Intake": "fetch" },
+-      body: data,
+-    })
+-      .then(function (res) {
+-        return res.json().then(function (body) { return { res: res, body: body }; });
+-      })
+-      .then(function (out) {
+-        if (out.res.ok && out.body && out.body.status === "accepted") {
+-          sentBox.textContent = "";
+-          var receipt = document.createElement("strong");
+-          receipt.textContent = "Your photo was received.";
+-          sentBox.appendChild(receipt);
+-          if (typeof out.body.ref === "string" && out.body.ref.trim()) {
+-            sentBox.appendChild(document.createTextNode(" Your reference is " + out.body.ref + "."));
+-          }
+-          if (out.body.duplicate) {
+-            sentBox.appendChild(document.createTextNode(" We already have this submission. No need to send it again."));
+-          }
+-          sentBox.appendChild(document.createTextNode(" Keep this receipt. For help, email hello@sofritostudio.com."));
+-          sentBox.style.display = "block";
+-          form.style.display = "none";
+-          if (window.umami && umami.track) {
+-            umami.track("ii_intake_accepted", { duplicate: !!out.body.duplicate });
+-          }
+-        } else if (out.body && out.body.errors) {
+-          var msgs = Object.keys(out.body.errors).map(function (k) { return out.body.errors[k]; });
+-          showError(msgs.join(" "));
+-        } else {
+-          showUnconfirmed();
++    var controller = new AbortController();
++    var timer;
++    try {
++      var deadline = new Promise(function (_, reject) {
++        timer = setTimeout(function () {
++          controller.abort();
++          reject(new Error("Upload timed out"));
++        }, 90000);
++      });
++      var intakeKey = await Promise.race([retryKey(data, controller.signal), deadline]);
++      var previous = pendingKey();
++      if (previous && previous !== intakeKey &&
++          !window.confirm("Your earlier upload may already have arrived. The photo or details changed. Send this as a separate request?")) {
++        showUnconfirmed();
++        return;
++      }
++      setPending(intakeKey);
++      if (keyField) keyField.value = intakeKey;
++      data.set("intake_key", intakeKey);
++      var res = await Promise.race([fetch("/api/intake", {
++        method: "POST",
++        headers: { "Idempotency-Key": intakeKey, "X-II-Intake": "fetch" },
++        body: data,
++        signal: controller.signal,
++      }), deadline]);
++      var body = await Promise.race([res.json(), deadline]);
++      if (res.ok && body && body.status === "accepted") {
++        setPending(null);
++        sentBox.textContent = "";
++        var receipt = document.createElement("strong");
++        receipt.textContent = "Your photo was received.";
++        sentBox.appendChild(receipt);
++        if (typeof body.ref === "string" && body.ref.trim()) {
++          sentBox.appendChild(document.createTextNode(" Your reference is " + body.ref + "."));
+         }
+-      })
+-      .catch(function () {
++        if (body.duplicate) {
++          sentBox.appendChild(document.createTextNode(" We already have this submission. No need to send it again."));
++        }
++        sentBox.appendChild(document.createTextNode(" Keep this receipt. For help, email hello@sofritostudio.com."));
++        sentBox.style.display = "block";
++        form.style.display = "none";
++        if (window.umami && umami.track && !body.duplicate) {
++          try { umami.track("ii_intake_accepted", { duplicate: false }); } catch (_) {}
++        }
++      } else if (res.status === 422 && body && body.errors) {
++        if (!previous) setPending(null);
++        showError(Object.keys(body.errors).map(function (k) { return body.errors[k]; }).join(" "));
++      } else {
+         showUnconfirmed();
+-      });
++      }
++    } catch (_) {
++      showUnconfirmed();
++    } finally {
++      clearTimeout(timer);
++      fields.forEach(function (field) { field.disabled = false; });
++      busy = false;
++    }
+   });
+ })();
+ </script>

@@ -1,0 +1,13 @@
+156.0.8078.79
+ii-verify 2 stall restored False fallback 0
+refresh same False
+retry same True
+cancel stopped False
+changed key False matching body True receipt Your photo was received. We already have this submission. No need to send it again. Keep this receipt. For help, email hello@sofritostudio.com.
+parallel tabs 2 equal keys False
+ii-recovery 1 stall restored True fallback 1
+refresh same True
+retry same True
+cancel stopped True
+changed key True matching body True receipt Your photo was received. We already have this submission. No need to send it again. Keep this receipt. For help, email hello@sofritostudio.com.
+parallel tabs 2 equal keys True
