@@ -328,16 +328,17 @@ table{border-collapse:collapse;width:100%}
 }
 
 /* Scroll-conducted reveal — visible by default (progressive enhancement).
-   Hidden only when JS is available (.js class added early in <head>). */
+   Hidden only after the observer successfully initializes (.js-ready class).
+   If the observer script fails or is blocked, content stays visible (fail-open). */
 .ii-reveal{
   opacity:1;transform:none;
 }
-.js .ii-reveal{
+.js-ready .ii-reveal{
   opacity:0;transform:translateY(26px);
   transition:opacity var(--ii-dur-base) var(--ii-ease),
               transform var(--ii-dur-base) var(--ii-ease);
 }
-.js .ii-reveal.is-revealed{
+.js-ready .ii-reveal.is-revealed{
   opacity:1;transform:translateY(0);
 }
 
