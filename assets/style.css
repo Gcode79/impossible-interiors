@@ -323,15 +323,23 @@ table{border-collapse:collapse;width:100%}
 @media (prefers-reduced-motion:reduce){
   .ii-motion,.ii-reveal,.ii-state{animation:none!important;transition:none!important}
   .ii-reveal{opacity:1!important;transform:none!important}
+  .ba-handle,.ba-after-wrap{transition:none!important}
+  .step,.price-card,.compare,.faq details{transition:none!important}
 }
 
-/* Scroll-conducted reveal — fade + slide up */
+/* Scroll-conducted reveal — visible by default (progressive enhancement).
+   Hidden only when JS is available (.js class added early in <head>). */
 .ii-reveal{
+  opacity:1;transform:none;
+}
+.js .ii-reveal{
   opacity:0;transform:translateY(26px);
   transition:opacity var(--ii-dur-base) var(--ii-ease),
               transform var(--ii-dur-base) var(--ii-ease);
 }
-.ii-reveal.is-revealed{opacity:1;transform:translateY(0)}
+.js .ii-reveal.is-revealed{
+  opacity:1;transform:translateY(0);
+}
 
 /* Editorial section transitions */
 .ii-state{transition:border-color var(--ii-dur-base) var(--ii-ease),
@@ -342,9 +350,12 @@ table{border-collapse:collapse;width:100%}
   box-shadow:0 0 0 1px rgba(165,133,79,.25)
 }
 
-/* Before/After slider choreography — handle and reveal move together */
-.ba-handle{transition:left .45s var(--ii-ease-expo)}
-.ba-after-wrap{transition:clip-path .5s var(--ii-ease-expo)}
+/* Before/After slider choreography — handle and reveal move together.
+   Transitions are intentionally absent here so direct drag/touch/keyboard
+   manipulation of the range input tracks the finger without lag. The
+   auto-sweep demo sets --pos via JS with its own requestAnimationFrame timing. */
+.ba-handle{left:var(--pos)}
+.ba-after-wrap{clip-path:inset(0 0 0 var(--pos))}
 
 /* Step cards: spring lift on hover (already in CSS via hover transforms) */
 .step,.price-card,.compare{transition:transform .45s var(--ii-ease),
