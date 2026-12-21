@@ -89,7 +89,7 @@
 #listing-check .qz-progress{display:flex;gap:6px;margin-bottom:22px}
 #listing-check .qz-progress i{flex:1;height:6px;border-radius:3px;background:#EFE7D6}
 #listing-check .qz-progress i.on{background:#C8A66A}
-#listing-check .qz-kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#9A7B3F;font-weight:bold;margin-bottom:10px}
+#listing-check .qz-kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#7C6234;font-weight:bold;margin-bottom:10px}
 #listing-check .qz-h{font-family:Georgia,serif;font-size:26px;line-height:1.2;color:#0C3833;margin-bottom:12px}
 #listing-check .qz-lede{font-size:16.5px;line-height:1.55;color:#5E6A66;margin-bottom:20px}
 #listing-check .qz-answers{display:grid;gap:10px}
@@ -99,7 +99,7 @@
 #listing-check .qz-start{width:100%;font-family:Georgia,serif;font-size:17px;font-weight:bold;padding:15px;border:none;border-radius:12px;background:#0C3833;color:#fff;cursor:pointer}
 #listing-check .qz-back{display:none;margin-top:10px;width:100%;font-family:Georgia,serif;font-size:15px;padding:11px;border:1.5px solid #E3D9C4;border-radius:12px;background:transparent;color:#5E6A66;cursor:pointer}
 #listing-check .qz-fine{font-size:13px;color:#5E6A66;margin-top:14px;line-height:1.5}
-#listing-check .qz-score{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#9A7B3F;font-weight:bold;margin-bottom:8px}
+#listing-check .qz-score{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#7C6234;font-weight:bold;margin-bottom:8px}
 #listing-check .qz-verdict{font-family:Georgia,serif;font-size:27px;line-height:1.2;color:#0C3833;margin-bottom:12px}
 #listing-check .qz-cta-row{display:grid;gap:10px;margin-top:18px}
 #listing-check .qz-cta{display:block;text-align:center;font-size:17px;font-weight:bold;padding:15px;border-radius:12px;text-decoration:none}
@@ -118,7 +118,7 @@
 
 <header class="site-header">
   <div class="wrap header-in">
-    <a class="lockup" href="./" aria-label="Impossible Interiors — home"><img class="lockup-mark" src="assets/ii-emblem.png" alt="" width="54" height="54"><span class="lockup-text"><span class="lockup-name">IMPOSSIBLE</span><span class="lockup-sub">INTERIORS</span></span></a>
+    <a class="lockup" href="./" aria-label="Impossible Interiors — home"><img class="lockup-mark" src="assets/ii-emblem-110.png" alt="" width="54" height="54"><span class="lockup-text"><span class="lockup-name">IMPOSSIBLE</span><span class="lockup-sub">INTERIORS</span></span></a>
     <nav class="site-nav" aria-label="Main">
       <a href="./" aria-current="page">Home</a>
       <a href="virtual-staging-cost/">What it costs</a>
@@ -132,13 +132,19 @@
 <main id="main">
 
   <div class="hero">
-    <div class="wrap">
-      <p class="eyebrow">Virtual staging for realtors · Nationwide</p>
-      <h1>Virtual staging for realtors.</h1>
-      <p class="promise"><strong>$25 a photo. Back in 24 hours. First photo free on engagement.</strong></p>
-      <p class="promise">Send us the vacant photos. A person stages each room, checks it against the original, labels it for your MLS, and sends it back — originals included.</p>
-      <a class="btn" href="mailto:hello@sofritostudio.com?subject=Virtual%20staging%20%E2%80%94%20photos%20for%20staging">Send your photos — first photo free on engagement</a>
-      <p class="cta-note">Email <a href="mailto:hello@sofritostudio.com?subject=Virtual%20staging%20%E2%80%94%20photos%20for%20staging" style="color:#E7D9B8">hello@sofritostudio.com</a> · No account · No subscription · No minimum</p>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Nationwide · 24-hour turnaround</p>
+        <h1>Virtual staging for realtors.</h1>
+        <p class="promise"><strong>$25 a photo. Back in 24 hours. First photo free on engagement.</strong></p>
+        <p class="promise">Send us the vacant photos. A person stages each room, checks it against the original, labels it for your MLS, and sends it back — originals included.</p>
+        <a class="btn" href="mailto:hello@sofritostudio.com?subject=Virtual%20staging%20%E2%80%94%20photos%20for%20staging">Send your photos — first photo free on engagement</a>
+        <p class="cta-note">Email <a href="mailto:hello@sofritostudio.com?subject=Virtual%20staging%20%E2%80%94%20photos%20for%20staging" style="color:#E7D9B8">hello@sofritostudio.com</a> · No account · No subscription · No minimum</p>
+      </div>
+      <figure class="hero-plate">
+        <img src="assets/sample-hero-after.jpg" width="900" height="600" alt="The same living and dining room, virtually staged: furnished and warm, with the Virtually Staged label in the corner — the deliverable format, back within 24 hours" fetchpriority="high" decoding="async">
+        <figcaption>A sample from our capability test — not a client listing. Every staged photo is overlay-checked against its original, and the original always comes back beside it.</figcaption>
+      </figure>
     </div>
   </div>
 
@@ -496,17 +502,17 @@
             <div class="eq-field" id="eqf-email">
               <label for="eq-email">Email</label>
               <input type="email" id="eq-email" name="email" autocomplete="email" placeholder="you@example.com">
-              <p class="eq-err">Enter the email we should reply to — a valid address, with an @ and a domain.</p>
+              <p class="eq-err" id="eq-err-email">Enter the email we should reply to — a valid address, with an @ and a domain.</p>
             </div>
             <div class="eq-field" id="eqf-message">
               <label for="eq-message">What are you looking to transform?</label>
               <textarea id="eq-message" name="message" placeholder="A room, a listing, a whole house — a line or two is plenty."></textarea>
-              <p class="eq-err">Tell us in a line or two what you'd like transformed — this can't be empty.</p>
+              <p class="eq-err" id="eq-err-message">Tell us in a line or two what you'd like transformed — this can't be empty.</p>
             </div>
             <div class="eq-field" id="eqf-name">
               <label for="eq-name">Name <span class="eq-opt">(optional)</span></label>
               <input type="text" id="eq-name" name="name" autocomplete="name" placeholder="Only if you'd like us to use it">
-              <p class="eq-err"></p>
+              <p class="eq-err" id="eq-err-name"></p>
             </div>
             <div class="eq-hp" aria-hidden="true"><label>Company<input type="text" id="eq-company" name="company" tabindex="-1" autocomplete="off"></label></div>
             <button type="submit" class="btn" id="eq-send">Send enquiry</button>
@@ -701,6 +707,7 @@ button.qz-answer:active,.btn:active{transform:scale(.985)}
 .hero .promise:nth-of-type(3){animation:fl-rise 1s var(--ease) .65s both}
 .hero .btn{animation:fl-rise 1s var(--ease) .85s both}
 .hero .cta-note{animation:fl-rise 1s var(--ease) 1s both}
+.hero-plate{animation:fl-rise 1s var(--ease) .55s both}
 /* Scroll-conducted reveals */
 @supports (animation-timeline: view()){
   .rv{animation:fl-rise24 linear both;animation-timeline:view();animation-range:entry 0% entry 65%}
@@ -806,20 +813,56 @@ if (ba && range) {
 }
 
 /* ---------- pop-out destination cards (G1: scrim + Esc + close) ---------- */
+/* Parking state is captured once per open and restored as a set, so a close
+   that is interrupted by a reopen can never wipe or destroy parked content
+   (the stale-timer family fixed here: timer cancellation, set-restore,
+   immediate focus return, and inert background isolation while open). */
 var scrim = $("#fl-scrim"), card = $("#fl-card"), slot = $("#fl-slot"), closeBtn = $("#fl-close");
-var home = null, lastFocus = null; /* home = {node, parent, next} so the real node returns */
+var home = null, lastFocus = null, closeTimer = null, background = [];
 function park(node){
-  home = { node: node, parent: node.parentNode, next: node.nextSibling };
+  if (!home) home = {};
+  if (home.node) return; /* one main node per open — defensive */
+  home.node = node; home.parent = node.parentNode; home.next = node.nextSibling;
   slot.appendChild(node);
 }
-function unpark(){
+function parkAfter(node){ /* keep the form's note with the form while it rides the card */
+  if (!home) home = {};
+  home.note = node; home.noteParent = node.parentNode; home.noteNext = node.nextSibling;
+  slot.appendChild(node);
+}
+function parkEq(node){ /* the enquiry block rides the card with the form */
+  if (!home) home = {};
+  home.eqNode = node; home.eqParent = node.parentNode; home.eqNext = node.nextSibling;
+  slot.appendChild(node);
+}
+function restoreOne(node, parent, next){
+  if (!node || !parent || node.parentNode === parent) return;
+  try {
+    if (next && next.parentNode === parent) parent.insertBefore(node, next);
+    else parent.appendChild(node);
+  } catch (e) { parent.appendChild(node); }
+}
+function restoreAll(){
   if (!home) return;
-  if (home.next) home.parent.insertBefore(home.node, home.next); else home.parent.appendChild(home.node);
+  restoreOne(home.note, home.noteParent, home.noteNext);
+  restoreOne(home.eqNode, home.eqParent, home.eqNext);
+  restoreOne(home.node, home.parent, home.next);
   home = null;
 }
+function isolateBackground(){
+  background = Array.from(document.body.children).filter(function(el){
+    return el !== card && el !== scrim && !el.inert && !el.matches("script, style, link");
+  });
+  background.forEach(function(el){ el.inert = true; });
+}
+function releaseBackground(){
+  background.forEach(function(el){ el.inert = false; });
+  background = [];
+}
 function openCard(kind, opener){
+  if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+  restoreAll(); /* undo any mid-close parking before clearing the slot */
   lastFocus = opener || document.activeElement;
-  unpark();
   slot.innerHTML = "";
   if (kind === "form") {
     var h = document.createElement("div");
@@ -834,37 +877,38 @@ function openCard(kind, opener){
     slot.appendChild(q);
     park($("#listing-check .qz-card"));
   }
+  card.inert = false;
   card.hidden = false;
+  isolateBackground();
   requestAnimationFrame(function(){ scrim.classList.add("open"); card.classList.add("open"); });
   document.body.classList.add("fl-locked");
-  var f = card.querySelector("input, button.qz-start, button:not(.fl-close)");
-  if (f) f.focus();
-}
-function parkEq(node){ /* the enquiry block rides the card with the form — the card's enquiry option */
-  home.eqNode = node; home.eqParent = node.parentNode; home.eqNext = node.nextSibling;
-  slot.appendChild(node);
-}
-function parkAfter(node){ /* keep the form's note with the form while it rides the card */
-  home.note = node; home.noteParent = node.parentNode; home.noteNext = node.nextSibling;
-  slot.appendChild(node);
+  void card.offsetWidth; /* flush layout so focus lands after hidden is cleared */
+  /* First genuinely focusable control — hidden honeypot/_subject inputs are
+     not focusable, and a naive querySelector lands on them (focus no-ops). */
+  var f = $$("input, button.qz-start, button:not(.fl-close)", card).filter(function(el){
+    return !el.disabled && el.type !== "hidden" && el.tabIndex >= 0 && el.getClientRects().length > 0;
+  })[0];
+  (f || closeBtn).focus();
 }
 function closeCard(){
+  if (!card.classList.contains("open")) return;
   scrim.classList.remove("open"); card.classList.remove("open");
   document.body.classList.remove("fl-locked");
-  setTimeout(function(){
+  releaseBackground();
+  if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  card.inert = true; /* no interaction during the exit transition */
+  closeTimer = setTimeout(function(){
+    closeTimer = null;
     card.hidden = true;
-    if (home && home.note) { if (home.noteNext) home.noteParent.insertBefore(home.note, home.noteNext); else home.noteParent.appendChild(home.note); }
-    if (home && home.eqNode) { if (home.eqNext) home.eqParent.insertBefore(home.eqNode, home.eqNext); else home.eqParent.appendChild(home.eqNode); }
-    unpark();
+    restoreAll();
     slot.innerHTML = "";
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
   }, reduced ? 0 : 380);
 }
 scrim.addEventListener("click", closeCard);
 closeBtn.addEventListener("click", closeCard);
 document.addEventListener("keydown", function(e){
   if (e.key === "Escape" && card.classList.contains("open")) closeCard();
-  if (e.key === "Tab" && card.classList.contains("open")) { /* simple focus trap */
+  if (e.key === "Tab" && card.classList.contains("open")) { /* focus trap (belt over the inert braces) */
     var f = $$("button, a[href], input, [tabindex]", card).filter(function(el){ return !el.disabled && el.offsetParent !== null; });
     if (!f.length) return;
     var first = f[0], last = f[f.length - 1];
@@ -898,7 +942,19 @@ function $(id){ return document.getElementById(id); }
 function track(name){ if (window.umami && window.umami.track) window.umami.track(name); }
 function mark(fid, bad, msg){
   var f = $(fid); f.classList.toggle("invalid", !!bad);
-  if (msg) { var e = f.querySelector(".eq-err"); if (e) e.textContent = msg; }
+  var errEl = f.querySelector(".eq-err");
+  var input = f.querySelector("input, textarea");
+  if (input) {
+    /* aria wiring: screen readers announce the field error with the input */
+    if (bad) {
+      input.setAttribute("aria-invalid", "true");
+      if (errEl && errEl.id) input.setAttribute("aria-describedby", errEl.id);
+    } else {
+      input.removeAttribute("aria-invalid");
+      input.removeAttribute("aria-describedby");
+    }
+  }
+  if (msg && errEl) errEl.textContent = msg;
 }
 function show(el){ if (!el) return; el.hidden = false; requestAnimationFrame(function(){ el.classList.add("show"); }); }
 function hide(el){ if (!el) return; el.classList.remove("show"); el.hidden = true; }
