@@ -306,6 +306,62 @@ table{border-collapse:collapse;width:100%}
   .header-in{gap:.5rem 1rem}
 }
 
+/* ============================================================
+   Impossible Interiors — Premium Editorial Motion Tokens
+   Cinematic transitions, scroll-conducted reveals, spring interactions,
+   shared-element before/after slider choreography. Reduced-motion safe.
+   ============================================================ */
+:root{
+  --ii-ease:cubic-bezier(0.25,1,0.5,1);
+  --ii-ease-expo:cubic-bezier(0.19,1,0.22,1);
+  --ii-dur-base:500ms;
+  --ii-dur-slow:800ms;
+  --ii-dur-cinema:1200ms;
+}
+
+/* Reduced motion: freeze all animation/transition for affected users */
+@media (prefers-reduced-motion:reduce){
+  .ii-motion,.ii-reveal,.ii-state{animation:none!important;transition:none!important}
+  .ii-reveal{opacity:1!important;transform:none!important}
+}
+
+/* Scroll-conducted reveal — fade + slide up */
+.ii-reveal{
+  opacity:0;transform:translateY(26px);
+  transition:opacity var(--ii-dur-base) var(--ii-ease),
+              transform var(--ii-dur-base) var(--ii-ease);
+}
+.ii-reveal.is-revealed{opacity:1;transform:translateY(0)}
+
+/* Editorial section transitions */
+.ii-state{transition:border-color var(--ii-dur-base) var(--ii-ease),
+             box-shadow var(--ii-dur-base) var(--ii-ease),
+             background-color var(--ii-dur-base) var(--ii-ease)}
+.ii-state.is-active{
+  border-color:rgba(165,133,79,.45);
+  box-shadow:0 0 0 1px rgba(165,133,79,.25)
+}
+
+/* Before/After slider choreography — handle and reveal move together */
+.ba-handle{transition:left .45s var(--ii-ease-expo)}
+.ba-after-wrap{transition:clip-path .5s var(--ii-ease-expo)}
+
+/* Step cards: spring lift on hover (already in CSS via hover transforms) */
+.step,.price-card,.compare{transition:transform .45s var(--ii-ease),
+            box-shadow .45s var(--ii-ease),border-color .45s var(--ii-ease)}
+.step:hover,.price-card:hover,.compare:hover{
+  transform:translateY(-3px);
+  box-shadow:0 24px 56px -12px rgba(22,24,28,.28);
+}
+
+/* FAQ details: state-driven open/close */
+.faq details{transition:background-color .35s var(--ii-ease),
+              border-color .35s var(--ii-ease)}
+.faq details[open]{background:rgba(165,133,79,.06);
+                   border-color:rgba(165,133,79,.35)}
+
+/* --- End premium motion tokens --- */
+
 /* Free-photo upload form (staged 2026-10-25, replication I-C6) */
 .speed-line{margin-top:1.4rem;font-size:1.05rem}
 .free-form{max-width:560px;margin-top:1.2rem}

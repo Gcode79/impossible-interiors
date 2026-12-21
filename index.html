@@ -131,7 +131,7 @@
 
 <main id="main">
 
-  <div class="hero">
+  <div class="hero ii-reveal" style="transition-delay:60ms">
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow">Nationwide · 24-hour turnaround</p>
@@ -149,7 +149,7 @@
   </div>
 
 
-  <section class="dark" id="listing-check" aria-labelledby="listing-check-h">
+  <section class="dark ii-reveal" id="listing-check" aria-labelledby="listing-check-h" style="transition-delay:140ms">
     <div class="wrap">
       <p class="eyebrow">The 60-Second Listing Check</p>
       <h2 id="listing-check-h">Are your listing photos helping the sale — or holding it?</h2>
@@ -185,7 +185,7 @@
     </div>
   </section>
 
-  <section aria-labelledby="proof-h">
+  <section aria-labelledby="proof-h" class="ii-reveal" style="transition-delay:220ms">
     <div class="wrap">
       <p class="eyebrow">Proof, not promises</p>
       <h2 id="proof-h">One room, both photos, side by side</h2>
@@ -208,7 +208,7 @@
     </div>
   </section>
 
-  <section aria-labelledby="examples-h">
+  <section aria-labelledby="examples-h" class="ii-reveal" style="transition-delay:300ms">
     <div class="wrap">
       <p class="eyebrow">Examples</p>
       <h2 id="examples-h">More rooms, before and after</h2>
@@ -303,7 +303,7 @@
     </div>
   </section>
 
-  <section aria-labelledby="styles-h">
+  <section aria-labelledby="styles-h" class="ii-reveal" style="transition-delay:380ms">
     <div class="wrap">
       <p class="eyebrow">Style menu</p>
       <h2 id="styles-h">Pick the look before we stage</h2>
@@ -411,7 +411,7 @@
     </div>
   </section>
 
-  <section class="alt" aria-labelledby="how-h">
+  <section class="alt ii-reveal" aria-labelledby="how-h" style="transition-delay:460ms">
     <div class="wrap">
       <p class="eyebrow">How it works</p>
       <h2 id="how-h">Three steps, all by email</h2>
@@ -435,7 +435,7 @@
     </div>
   </section>
 
-  <section aria-labelledby="price-h">
+  <section aria-labelledby="price-h" class="ii-reveal" style="transition-delay:540ms">
     <div class="wrap">
       <p class="eyebrow">Pricing</p>
       <h2 id="price-h">The whole price list</h2>
@@ -474,7 +474,7 @@
     </div>
   </section>
 
-  <section aria-labelledby="free-h">
+  <section aria-labelledby="free-h" class="ii-reveal" style="transition-delay:620ms">
     <div class="wrap">
       <p class="eyebrow">Start here</p>
       <h2 id="free-h">Your first photo is free</h2>
@@ -991,7 +991,24 @@ form.addEventListener("submit", function(e){
     send.disabled = false; send.textContent = "Send enquiry";
     show(failEl);
   });
-});
+})();
+
+/* Section-level scroll-reveal for editorial sections */
+(function(){
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!("IntersectionObserver" in window) || reduced) {
+    $$(".ii-reveal").forEach(function(el){ el.classList.add("is-revealed"); });
+    return;
+  }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (e.isIntersecting) {
+        e.target.classList.add("is-revealed");
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold: .14});
+  $$(".ii-reveal").forEach(function(el){ io.observe(el); });
 })();
 </script>
 </body>
